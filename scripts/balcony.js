@@ -23,6 +23,7 @@ let contact_me = document.getElementById("contact_me");
 let form_group = document.querySelectorAll('.form_group');
 let success = document.getElementById("success");
 let error = document.getElementById("error");
+let submit = document.getElementById("submit");
 
 const resizeObserver = new ResizeObserver(entries => {
     for (let entry of entries) {
@@ -33,6 +34,7 @@ const resizeObserver = new ResizeObserver(entries => {
         success.style.height = `${(entry.contentRect.width/20)*3}px`;
         error.style.width = `${entry.contentRect.width/5}px`;
         error.style.height = `${(entry.contentRect.width/20)*3}px`;
+        submit.style.fontSize = `${entry.contentRect.width/50}px`;
     }
 })
 
