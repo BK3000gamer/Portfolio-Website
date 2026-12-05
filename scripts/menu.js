@@ -5,6 +5,8 @@ let window_header = document.querySelectorAll('.window_header');
 let window_buttons = document.querySelectorAll('.window_buttons');
 let window_title =  document.querySelectorAll('.window_title');
 
+let z = 100
+
 const resizeObserver2 = new ResizeObserver(entries => {
     for (let entry of entries) {
         content.style.width = `${entry.contentRect.width}px`;
@@ -21,8 +23,6 @@ const resizeObserver2 = new ResizeObserver(entries => {
 })
 
 resizeObserver2.observe(canvas);
-
-let z = 100
 
 function bringToFront(win) {
     z += 10

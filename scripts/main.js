@@ -75,7 +75,7 @@ function move(delta) {
         }
     }
 
-    for (let map of maps.values()) {
+    for (let map of menus.values()) {
         if (collision(player, map)) {
             menuContainer.classList.add('open');
             menuOpened = true;
@@ -233,7 +233,7 @@ class Door {
     }
 }
 
-class Map {
+class Menu {
     constructor(x, y, width, height) {
         this.x = x;
         this.y = y;

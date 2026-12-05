@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Personal Projects</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Bellefair&display=swap" rel="stylesheet">
+        <script src="scripts/init.js"></script>
+        <script src="scripts/personal_projects.js" defer></script>
+        <script src="scripts/main.js" defer></script>
+        <script src="scripts/menu.js" defer></script>
+        <style>
+            #board {
+                background-image: url("assets/environment/hallway1.png");
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <canvas id="board"></canvas>
+            <div id="content"></div>
+        </div>
+
+        <div class="menu" id="menu">
+            <div class="window" id="menu_content">
+                <div class="window_header">
+                    <h2 class="window_title">PROJECTS</h2>
+                    <div class="window_buttons">
+                        <a href="index.html" class="window_button" style="background-image: url('assets/buttons/home.png');"></a>
+                        <a onclick="openMenuClick()" class="window_button" style="background-image: url('assets/buttons/close.png');"></a>
+                    </div>
+                </div>
+                <div class="menu_items">
+                    <a href="personal_projects.html">
+                        <h2 class="menu_item">Personal Projects</h2>
+                    </a>
+                    <a href="#">
+                        <h2 class="menu_item">Academic Projects</h2>
+                    </a>
+                    <a href="#">
+                        <h2 class="menu_item">Professional Works</h2>
+                    </a>
+                    <a href="#">
+                        <h2 class="menu_item">Game Development</h2>
+                    </a>
+                    <a href="#">
+                        <h2 class="menu_item">Character Design</h2>
+                    </a>
+                    <a href="#">
+                        <h2 class="menu_item">Animation</h2>
+                    </a>
+                    <a href="#">
+                        <h2 class="menu_item">Graphic Design</h2>
+                    </a>
+                    <a href="#">
+                        <h2 class="menu_item">Illustrations</h2>
+                    </a>
+                    <a href="https://bk3000gamer.github.io/Portfolio-Vault/" target="_blank" rel="noopener noreferrer">
+                        <h2 class="menu_item">Vault</h2>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

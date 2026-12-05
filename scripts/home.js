@@ -5,7 +5,7 @@ const tilemap = [
     "                    ",
     "                    ",
     "      XXXXXXXX      ",
-    "     X    P   M     ",
+    "     X    P  CM     ",
     "      DB XXXA X     ",
     "      X X   DX      ",
     "       X            ",
@@ -14,8 +14,11 @@ const tilemap = [
 ]
 const walls = new Set();
 const doors = new Set();
-const maps = new Set();
+const menus = new Set();
 const doorUrls = ['balcony.html', 'toilet.html']
+const menuSites = [
+    'http://localhost:63342/style.css/personal_projects.html', 'https://bk3000gamer.github.io/Portfolio-Website/personal_projects.html'
+]
 
 let canvas = document.getElementById("board");
 let projects = document.getElementById("projects");
@@ -37,7 +40,7 @@ resizeObserver.observe(canvas);
 function loadMap() {
     walls.clear();
     doors.clear();
-    maps.clear();
+    menus.clear();
 
     for (let r = 0; r < rowCount; r++) {
         for (let c = 0; c < colCount; c++) {
@@ -56,22 +59,29 @@ function loadMap() {
                 doors.add(door);
             }
             else if (tilemapChar === 'A') {
-                if (document.referrer === 'http://localhost:63342/index.html/pages/toilet.html' || document.referrer === 'https://bk3000gamer.github.io/Portfolio-Website/toilet.html') {
+                if (document.referrer === 'http://localhost:63342/style.css/toilet.html' || document.referrer === 'https://bk3000gamer.github.io/Portfolio-Website/toilet.html') {
                     idleAnimationFrames[0] = idleNorthAnimationFrame;
                     player = new Character(idleAnimationFrames[0], x, y, tileSize, tileSize, 'N');
                     console.log(player.lastDirection)
                 }
             }
             else if (tilemapChar === 'B') {
-                if (document.referrer === 'http://localhost:63342/index.html/pages/balcony.html' || document.referrer === 'https://bk3000gamer.github.io/Portfolio-Website/balcony.html') {
+                if (document.referrer === 'http://localhost:63342/style.css/balcony.html' || document.referrer === 'https://bk3000gamer.github.io/Portfolio-Website/balcony.html') {
                     idleAnimationFrames[0] = idleEastAnimationFrame;
                     player = new Character(idleAnimationFrames[0], x, y, tileSize, tileSize, 'E');
                     console.log(player.lastDirection)
                 }
             }
+            else if (tilemapChar === 'C') {
+                if (menuSites.includes(document.referrer)) {
+                    idleAnimationFrames[0] = idleWestAnimationFrame;
+                    player = new Character(idleAnimationFrames[0], x, y, tileSize, tileSize, 'W');
+                    console.log(player.lastDirection)
+                }
+            }
             else if (tilemapChar === 'M') {
-                const map = new Map(x, y, tileSize, tileSize)
-                maps.add(map)
+                const menu = new Menu(x, y, tileSize, tileSize);
+                menus.add(menu)
             }
             else if (tilemapChar === 'P') {
                 if (player == null) {

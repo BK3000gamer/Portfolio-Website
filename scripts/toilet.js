@@ -14,7 +14,7 @@ const tilemap = [
 ]
 const walls = new Set();
 const doors = new Set();
-const maps = new Set();
+const menus = new Set();
 const doorUrls = ['index.html']
 
 let canvas = document.getElementById("board");
@@ -43,7 +43,7 @@ resizeObserver.observe(canvas);
 function loadMap() {
     walls.clear();
     doors.clear();
-    maps.clear();
+    menus.clear();
 
     for (let r = 0; r < rowCount; r++) {
         for (let c = 0; c < colCount; c++) {

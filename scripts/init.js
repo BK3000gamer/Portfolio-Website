@@ -75,7 +75,7 @@ window.onload = function () {
 function resizeBoard() {
     // figure out the largest integer scale that fits the window
     const scale = Math.floor(
-        Math.min(window.innerWidth / boardWidth, window.innerHeight / boardHeight)
+        window.innerWidth / boardWidth
     );
     finalScale = Math.max(scale, 1); // never go below 1x
 
