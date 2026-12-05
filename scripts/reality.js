@@ -115,3 +115,79 @@ function loadImages() {
     idleEastAnimationFrame.src = `assets/character/Character12.png`
     idleAnimationFrames.push(idleSouthAnimationFrame);
 }
+
+//tilemap
+const tilemap = [
+    "DX                  ",
+    "PX                  ",
+    " X                  ",
+    " X                  ",
+    " X                  ",
+    " X                  ",
+    " X                  ",
+    " X                  ",
+    " X                  ",
+    " X                  ",
+    " X                  ",
+    " X                  ",
+    " X                  ",
+    " X                  ",
+    " X                  ",
+    " X                  ",
+    " X                  ",
+    " X                  ",
+    " X                  ",
+    " X                  ",
+    " X                  ",
+    "XX                  "
+]
+const walls = new Set();
+const doors = new Set();
+const rooms = new Set();
+const menus = new Set();
+const doorUrls = ['personal_projects.html']
+
+let canvas
+
+document.addEventListener("DOMContentLoaded", () => {
+    canvas = document.getElementById("board");
+
+    const resizeObserver = new ResizeObserver(entries => {})
+
+    resizeObserver.observe(canvas);
+});
+
+function loadMap() {
+    walls.clear();
+    doors.clear();
+    menus.clear();
+
+    for (let r = 0; r < rowCount; r++) {
+        for (let c = 0; c < colCount; c++) {
+            const row = tilemap[r];
+            const tilemapChar = row[c];
+
+            const x = c * tileSize;
+            const y = r * tileSize;
+
+            if (tilemapChar === 'X') {
+                const wall = new Block(x, y, tileSize, tileSize)
+                walls.add(wall);
+            }
+            else if (tilemapChar === 'D') {
+                const door = new Door(x, y, tileSize, tileSize)
+                doors.add(door);
+            }
+            else if (tilemapChar === 'P') {
+                if (player == null) {
+                    idleAnimationFrames[0] = idleSouthAnimationFrame;
+                    player = new Character(idleAnimationFrames[0], x, y, tileSize, tileSize, 'S');
+                }
+            }
+        }
+    }
+
+    for (const [i, door] of [...doors].entries()) {
+        door.url = doorUrls[i]
+    }
+}

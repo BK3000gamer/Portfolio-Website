@@ -3,19 +3,21 @@ const tilemap = [
     "                    ",
     "                    ",
     "                    ",
-    "  XXXXXXXXXXXXXXXX  ",
+    "  XXRXXXRXXXRXXXRX  ",
     " X                X ",
     " DP               X ",
     " X                X ",
-    "  XXXXXXXXXXXXXXXX  ",
+    "  XRXXXRXXXRXXXRXX  ",
     "                    ",
     "                    ",
     "                    "
 ]
 const walls = new Set();
 const doors = new Set();
+const rooms = new Set();
 const menus = new Set();
 const doorUrls = ['index.html']
+const roomUrls = ['reality.html']
 
 let canvas = document.getElementById("board");
 
@@ -26,6 +28,7 @@ resizeObserver.observe(canvas);
 function loadMap() {
     walls.clear();
     doors.clear();
+    rooms.clear();
     menus.clear();
 
     for (let r = 0; r < rowCount; r++) {
@@ -44,6 +47,10 @@ function loadMap() {
                 const door = new Door(x, y, tileSize, tileSize)
                 doors.add(door);
             }
+            else if (tilemapChar === 'R') {
+                const room = new Door(x, y, tileSize, tileSize)
+                rooms.add(room);
+            }
             else if (tilemapChar === 'P') {
                 if (player == null) {
                     idleAnimationFrames[0] = idleEastAnimationFrame;
@@ -55,5 +62,9 @@ function loadMap() {
 
     for (const [i, door] of [...doors].entries()) {
         door.url = doorUrls[i]
+    }
+
+    for (const [i, room] of [...rooms].entries()) {
+        room.url = roomUrls[i]
     }
 }

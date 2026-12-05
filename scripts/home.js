@@ -14,6 +14,7 @@ const tilemap = [
 ]
 const walls = new Set();
 const doors = new Set();
+const rooms = new Set();
 const menus = new Set();
 const doorUrls = ['balcony.html', 'toilet.html']
 const menuSites = [

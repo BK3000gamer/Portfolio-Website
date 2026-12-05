@@ -7,6 +7,7 @@ function update(timestamp) {
     animAccumulator += delta;
 
     move(delta);
+    followPlayers()
 
     if (isPlayerAligned() && queuedDirection !== null && queuedDirection !== player.direction) {
         applyDirection(queuedDirection);
@@ -75,6 +76,15 @@ function move(delta) {
         }
     }
 
+    for (let room of rooms.values()) {
+        if (collision(player, room)) {
+            window.location.href = room.url
+            player.x = Math.round(player.x / tileSize) * tileSize;
+            player.y = Math.round(player.y / tileSize) * tileSize;
+            break;
+        }
+    }
+
     for (let map of menus.values()) {
         if (collision(player, map)) {
             menuContainer.classList.add('open');
@@ -112,10 +122,11 @@ function isTypingTarget(el) {
 
 function movePlayer(e) {
     if (isTypingTarget(e.target)) return; // ignore typing
-
-    if (e.repeat) return; // ignore OS key-repeat events entirely
-
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (!movementKeys.includes(e.code)) return;
+
+    e.preventDefault();
+    if (e.repeat) return; // ignore OS key-repeat events entirely
 
     keysPressed.add(e.code)
 
@@ -184,6 +195,25 @@ function applyDirection(direction) {
         animationFrames = directionAnimations[direction];
     }
     runAnimationIndex = 0;
+}
+
+function followPlayers() {
+    // only scroll while moving, so you can still scroll by hand when standing still
+    if (player.velocityY === 0) return;
+
+    const rect = board.getBoundingClientRect();
+    const scale = rect.height / boardHeight;    //actual on-screen scale
+
+    const playerTop = rect.top + player.y * scale;
+    const playerBottom = playerTop + player.height * scale;
+
+    const margin = Math.min(2 * tileSize * scale, window.innerHeight / 2);
+
+    if (player.velocityY > 0 && playerBottom > window.innerHeight - margin) {
+        window.scrollBy({ top: playerBottom - (window.innerHeight - margin), behavior: 'instant' });
+    } else if (player.velocityY < 0 && playerTop < margin) {
+        window.scrollBy({top: playerTop - margin, behavior: 'instant'});
+    }
 }
 
 function setMenu(open) {

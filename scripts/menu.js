@@ -7,17 +7,19 @@ let window_title =  document.querySelectorAll('.window_title');
 
 let z = 100
 
+canvas = document.getElementById("board");
+
 const resizeObserver2 = new ResizeObserver(entries => {
     for (let entry of entries) {
         content.style.width = `${entry.contentRect.width}px`;
         content.style.height = `${entry.contentRect.height}px`;
-        menu_content.style.fontSize = `${entry.contentRect.height/75}px`;
+        menu_content.style.fontSize = `${entry.contentRect.width/135}px`;
         menu_content.style.width = `${entry.contentRect.width/2.5}px`;
         menu_content.style.height = `${entry.contentRect.width/2.5}px`;
         window_class.forEach(el => el.style.setProperty('--border-size', `${entry.contentRect.width/160}px`));
         window_header.forEach(el => el.style.setProperty('--height', `${entry.contentRect.width/80}px`));
         window_buttons.forEach(el => el.style.setProperty('--width', `${entry.contentRect.width/40}px`));
-        window_title.forEach(el => el.style.fontSize = `${entry.contentRect.height/30}px`);
+        window_title.forEach(el => el.style.fontSize = `${entry.contentRect.width/55}px`);
         window_title.forEach(el => el.style.setProperty('--spacing', `${entry.contentRect.width/320}px`));
     }
 })
