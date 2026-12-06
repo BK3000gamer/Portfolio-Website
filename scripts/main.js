@@ -85,10 +85,9 @@ function move(delta) {
         }
     }
 
-    for (let map of menus.values()) {
-        if (collision(player, map)) {
-            menuContainer.classList.add('open');
-            menuOpened = true;
+    for (let menu of menus.values()) {
+        if (collision(player, menu)) {
+            openWindow('projects_window');
             player.x = Math.round(player.x / tileSize) * tileSize;
             player.y = Math.round(player.y / tileSize) * tileSize;
             break;
@@ -207,7 +206,7 @@ function followPlayers() {
     const playerTop = rect.top + player.y * scale;
     const playerBottom = playerTop + player.height * scale;
 
-    const margin = Math.min(2 * tileSize * scale, window.innerHeight / 2);
+    const margin = Math.min(tileSize * scale, window.innerHeight);
 
     if (player.velocityY > 0 && playerBottom > window.innerHeight - margin) {
         window.scrollBy({ top: playerBottom - (window.innerHeight - margin), behavior: 'instant' });

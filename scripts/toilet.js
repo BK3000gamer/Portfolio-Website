@@ -30,7 +30,7 @@ let hire_me = document.getElementById("hire_me");
 const resizeObserver = new ResizeObserver(entries => {
     for (let entry of entries) {
         back.style.fontSize = `${entry.contentRect.height/50}px`;
-        bio.style.fontSize = `${entry.contentRect.height/75}px`;
+        bio.style.fontSize = `${entry.contentRect.height/50}px`;
         who.style.fontSize = `${entry.contentRect.height/100}px`;
         tab_name.forEach(el => el.style.fontSize = `${entry.contentRect.height/50}px`);
         tab_content.forEach(el => el.style.fontSize = `${entry.contentRect.height/50}px`);

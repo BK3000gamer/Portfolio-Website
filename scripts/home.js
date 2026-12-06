@@ -26,13 +26,17 @@ let projects = document.getElementById("projects");
 let contacts = document.getElementById("contacts");
 let about = document.getElementById("about");
 let intro = document.getElementById("intro");
+let projects_window = document.getElementById("projects_window");
 
 const resizeObserver = new ResizeObserver(entries => {
     for (let entry of entries) {
         projects.style.fontSize = `${entry.contentRect.height/50}px`;
         contacts.style.fontSize = `${entry.contentRect.height/50}px`;
         about.style.fontSize = `${entry.contentRect.height/50}px`;
-        intro.style.fontSize = `${entry.contentRect.height/50}px`;
+        intro.style.fontSize = `${entry.contentRect.height/25}px`;
+        projects_window.style.fontSize = `${entry.contentRect.width/90}px`;
+        projects_window.style.width = `${entry.contentRect.width/2.5}px`;
+        projects_window.style.height = `${entry.contentRect.width/2.5}px`;
     }
 })
 

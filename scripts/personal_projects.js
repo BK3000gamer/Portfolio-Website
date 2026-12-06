@@ -4,9 +4,9 @@ const tilemap = [
     "                    ",
     "                    ",
     "  XXRXXXRXXXRXXXRX  ",
-    " X                X ",
+    " X  A   B   C   D X ",
     " DP               X ",
-    " X                X ",
+    " X E   F   G   H  X ",
     "  XRXXXRXXXRXXXRXX  ",
     "                    ",
     "                    ",
@@ -50,6 +50,13 @@ function loadMap() {
             else if (tilemapChar === 'R') {
                 const room = new Door(x, y, tileSize, tileSize)
                 rooms.add(room);
+            }
+            else if (tilemapChar === 'A') {
+                if (document.referrer === 'http://localhost:63342/style.css/reality.html' || document.referrer === 'https://bk3000gamer.github.io/Portfolio-Website/reality.html') {
+                    idleAnimationFrames[0] = idleSouthAnimationFrame;
+                    player = new Character(idleAnimationFrames[0], x, y, tileSize, tileSize, 'S');
+                    console.log(player.lastDirection)
+                }
             }
             else if (tilemapChar === 'P') {
                 if (player == null) {

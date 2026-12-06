@@ -1,4 +1,6 @@
 let content = document.getElementById("content");
+let menu = document.getElementById("menu");
+let windows = document.getElementById("windows");
 let menu_content = document.getElementById("menu_content");
 let window_class = document.querySelectorAll('.window')
 let window_header = document.querySelectorAll('.window_header');
@@ -13,9 +15,13 @@ const resizeObserver2 = new ResizeObserver(entries => {
     for (let entry of entries) {
         content.style.width = `${entry.contentRect.width}px`;
         content.style.height = `${entry.contentRect.height}px`;
-        menu_content.style.fontSize = `${entry.contentRect.width/135}px`;
-        menu_content.style.width = `${entry.contentRect.width/2.5}px`;
-        menu_content.style.height = `${entry.contentRect.width/2.5}px`;
+        menu.style.width = `${entry.contentRect.width}px`;
+        menu.style.height = `${entry.contentRect.height}px`;
+        windows.style.width = `${entry.contentRect.width}px`;
+        windows.style.height = `${entry.contentRect.height}px`;
+        menu_content.style.fontSize = `${entry.contentRect.width/90}px`;
+        menu_content.style.width = `${(entry.contentRect.width/20)*7}px`;
+        menu_content.style.height = `${(entry.contentRect.width/20)*8}px`;
         window_class.forEach(el => el.style.setProperty('--border-size', `${entry.contentRect.width/160}px`));
         window_header.forEach(el => el.style.setProperty('--height', `${entry.contentRect.width/80}px`));
         window_buttons.forEach(el => el.style.setProperty('--width', `${entry.contentRect.width/40}px`));
@@ -59,9 +65,11 @@ function initWindow(window_ele) {
 
         window_ele.classList.add('dragging');
 
-        const style = getComputedStyle(window_ele);
-        let l = parseFloat(style.left) || 0;
-        let t = parseFloat(style.top) || 0;
+        const parent = window_ele.offsetParent;
+        const pw = parent.clientWidth;
+        const ph = parent.clientHeight;
+        const startLeft = window_ele.offsetLeft;
+        const startTop = window_ele.offsetTop;
 
         let startX = event.clientX
         let startY = event.clientY
@@ -69,8 +77,8 @@ function initWindow(window_ele) {
         const drag = (event) => {
             event.preventDefault();
 
-            window_ele.style.left = l + (event.clientX - startX) + 'px';
-            window_ele.style.top = t + (event.clientY - startY) + 'px';
+            window_ele.style.left = ((startLeft + event.clientX - startX) / pw * 100) + '%';
+            window_ele.style.top  = ((startTop  + event.clientY - startY) / ph * 100) + '%';
         };
 
         const mouseup = () => {

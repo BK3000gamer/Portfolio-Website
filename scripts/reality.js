@@ -1,6 +1,6 @@
 //board
 let board;
-const rowCount = 22;
+const rowCount = 30;
 const colCount = 20;
 const tileSize = 16;
 const boardWidth = colCount * tileSize;
@@ -118,28 +118,36 @@ function loadImages() {
 
 //tilemap
 const tilemap = [
-    "DX                  ",
-    "PX                  ",
-    " X                  ",
-    " X                  ",
-    " X                  ",
-    " X                  ",
-    " X                  ",
-    " X                  ",
-    " X                  ",
-    " X                  ",
-    " X                  ",
-    " X                  ",
-    " X                  ",
-    " X                  ",
-    " X                  ",
-    " X                  ",
-    " X                  ",
-    " X                  ",
-    " X                  ",
-    " X                  ",
-    " X                  ",
-    "XX                  "
+    "XDX                 ",
+    "XPX                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "X X                 ",
+    "XXX                 "
 ]
 const walls = new Set();
 const doors = new Set();

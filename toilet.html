@@ -250,23 +250,21 @@
                     <ul>
                         <li>I am a Game Developer, Animator and Designer based in Melbourne.</li><br>
                         <li>I'm currently a Game/Animation student at Swinburne University of Technology.</li><br>
-                        <li>My main engine is Godot, but I also know C#, C++ and JavaScript, and can pick up other engines quickly.</li><br>
-                        <li>I am proficient in pixel art, 2D and 3D animations, and can adapt to different art styles.</li><br>
-                        <li>I sometimes do cosplay photography as a hobby.</li>
+                        <li>My main focus is game, but I also have experience in animation and graphic design.</li>
                     </ul>
                 </div>
                 <div id="eee">
-                    <input type="radio" name="options" id="1" checked>
+                    <input type="radio" name="e-options" id="1" checked>
                     <label for="1">
                         <div class="tab_name"><span class="e">E</span>ducations</div>
                         <div class="tab_content" id="edu"></div>
                     </label>
-                    <input type="radio" name="options" id="2">
+                    <input type="radio" name="e-options" id="2">
                     <label for="2">
                         <div class="tab_name"><span class="e">E</span>xperiences</div>
                         <div class="tab_content" id="exp"></div>
                     </label>
-                    <input type="radio" name="options" id="3">
+                    <input type="radio" name="e-options" id="3">
                     <label for="3">
                         <div class="tab_name"><span class="e">E</span>ndorsements</div>
                         <div class="tab_content" id="end"></div>
@@ -310,42 +308,32 @@
         <div class="menu" id="menu">
             <div class="window" id="menu_content">
                 <div class="window_header">
-                    <h2 class="window_title">PROJECTS</h2>
+                    <h2 class="window_title">MENU</h2>
                     <div class="window_buttons">
                         <a href="index.html" class="window_button" style="background-image: url('assets/buttons/home.png');"></a>
                         <a onclick="openMenuClick()" class="window_button" style="background-image: url('assets/buttons/close.png');"></a>
                     </div>
                 </div>
-                <div class="menu_items">
-                    <a href="#">
-                        <h2 class="menu_item">Personal Projects</h2>
-                    </a>
-                    <a href="#">
-                        <h2 class="menu_item">Academic Projects</h2>
-                    </a>
-                    <a href="#">
-                        <h2 class="menu_item">Professional Works</h2>
-                    </a>
-                    <a href="#">
-                        <h2 class="menu_item">Game Development</h2>
-                    </a>
-                    <a href="#">
-                        <h2 class="menu_item">Character Design</h2>
-                    </a>
-                    <a href="#">
-                        <h2 class="menu_item">Animation</h2>
-                    </a>
-                    <a href="#">
-                        <h2 class="menu_item">Graphic Design</h2>
-                    </a>
-                    <a href="#">
-                        <h2 class="menu_item">Illustrations</h2>
-                    </a>
-                    <a href="https://bk3000gamer.github.io/Portfolio-Vault/" target="_blank" rel="noopener noreferrer">
-                        <h2 class="menu_item">Vault</h2>
-                    </a>
+                <div id="menu_body">
+                    <input type="radio" name="options" id="menu_1" checked>
+                    <label for="menu_1">
+                        <div class="menu_tab_name">WELCOME</div>
+                        <div class="menu_tab_content"></div>
+                    </label>
+                    <input type="radio" name="options" id="menu_2" checked>
+                    <label for="menu_2">
+                        <div class="menu_tab_name">SETTINGS</div>
+                        <div class="menu_tab_content"></div>
+                    </label>
+                    <input type="radio" name="options" id="menu_3" checked>
+                    <label for="menu_3">
+                        <div class="menu_tab_name">CONTROLS</div>
+                        <div class="menu_tab_content"></div>
+                    </label>
                 </div>
             </div>
         </div>
+
+        <div id="windows"></div>
     </body>
 </html>

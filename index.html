@@ -19,10 +19,17 @@
 
             #intro {
                 height: calc((100%/11)*2);
-                width: 50%;
+                width: 60%;
                 top: calc(100%/11);
-                left: 25%;
-                text-align: justify;
+                left: 20%;
+                text-align: center;
+                align-content: center;
+            }
+
+            #intro h1 {
+                font-family: "Bellefair", cursive;
+                margin: 0;
+                color: mediumpurple;
             }
 
             #projects {
@@ -48,6 +55,59 @@
                 left: 55%;
                 text-align: left;
             }
+
+            #projects_window {
+                flex-direction: column;
+                align-items: flex-end;
+                background-color: mediumpurple;
+            }
+
+            #projects_window.open {
+                display: flex;
+            }
+
+            .project_items {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                background-color: black;
+                width: 50%;
+                height: 100%;
+                justify-content: center;
+                position: relative;
+                z-index: calc(var(--z-index) - 2);
+            }
+
+            .project_item {
+                text-align: left;
+                text-transform: uppercase;
+                font-family: Bellefair, sans-serif;
+                color: #e6e6e6;
+                background-attachment: fixed;
+                height: 6.25cqw;
+                line-height: 6.25cqw;
+                margin: 0;
+                margin-left: 3.125cqw;
+                z-index: var(--z-index);
+            }
+
+            .project_item:hover {
+                color: black;
+            }
+
+            .project_item::before {
+                content: "";
+                position: absolute;
+                pointer-events: none;
+                height: 6.25cqw;
+                width: 100%;
+                left: 0;
+                z-index: -1;
+            }
+
+            .project_item:hover::before {
+                background-color: mediumpurple;
+            }
         </style>
     </head>
     <body>
@@ -55,10 +115,10 @@
             <canvas id="board"></canvas>
             <div id="content">
                 <div class="heading1" id="intro" style="pointer-events: none;">
-                    <h1 class="normal">Hi!!! My name is <span class="highlight"> Khoi Hoang</span>. I am a <span class="highlight">Game Developer</span>, <span class="highlight">Animator</span> and <span class="highlight">Designer</span> based in Melbourne.</h1>
+                    <h1>My personal corner of the Internet</h1>
                 </div>
                 <div class="heading1" id="projects">
-                    <a href="#" onclick="openMenuClick()">
+                    <a href="#" onclick="openWindow('projects_window')">
                         <h1 class="normal">MY <span class="highlight">PROJECTS</span> ARE THIS WAY →</h1>
                     </a>
                 </div>
@@ -78,39 +138,68 @@
         <div class="menu" id="menu">
             <div class="window" id="menu_content">
                 <div class="window_header">
-                    <h2 class="window_title">PROJECTS</h2>
+                    <h2 class="window_title">MENU</h2>
                     <div class="window_buttons">
                         <a href="index.html" class="window_button" style="background-image: url('assets/buttons/home.png');"></a>
                         <a onclick="openMenuClick()" class="window_button" style="background-image: url('assets/buttons/close.png');"></a>
                     </div>
                 </div>
-                <div class="menu_items">
+                <div id="menu_body">
+                    <input type="radio" name="options" id="menu_1" checked>
+                    <label for="menu_1">
+                        <div class="menu_tab_name">WELCOME</div>
+                        <div class="menu_tab_content"></div>
+                    </label>
+                    <input type="radio" name="options" id="menu_2" checked>
+                    <label for="menu_2">
+                        <div class="menu_tab_name">SETTINGS</div>
+                        <div class="menu_tab_content"></div>
+                    </label>
+                    <input type="radio" name="options" id="menu_3" checked>
+                    <label for="menu_3">
+                        <div class="menu_tab_name">CONTROLS</div>
+                        <div class="menu_tab_content"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div id="windows">
+            <div class="window" id="projects_window">
+                <div class="window_header">
+                    <h2 class="window_title">PROJECTS</h2>
+                    <div class="window_buttons">
+                        <a href="index.html" class="window_button" style="background-image: url('assets/buttons/home.png');"></a>
+                        <a onclick="closeWindow('projects_window')" class="window_button" style="background-image: url('assets/buttons/close.png');"></a>
+                    </div>
+                </div>
+                <div class="project_items">
                     <a href="personal_projects.html">
-                        <h2 class="menu_item">Personal Projects</h2>
+                        <h2 class="project_item">Personal Projects</h2>
                     </a>
                     <a href="#">
-                        <h2 class="menu_item">Academic Projects</h2>
+                        <h2 class="project_item">Academic Projects</h2>
                     </a>
                     <a href="#">
-                        <h2 class="menu_item">Professional Works</h2>
+                        <h2 class="project_item">Professional Works</h2>
                     </a>
                     <a href="#">
-                        <h2 class="menu_item">Game Development</h2>
+                        <h2 class="project_item">Game Development</h2>
                     </a>
                     <a href="#">
-                        <h2 class="menu_item">Character Design</h2>
+                        <h2 class="project_item">Character Design</h2>
                     </a>
                     <a href="#">
-                        <h2 class="menu_item">Animation</h2>
+                        <h2 class="project_item">Animation</h2>
                     </a>
                     <a href="#">
-                        <h2 class="menu_item">Graphic Design</h2>
+                        <h2 class="project_item">Graphic Design</h2>
                     </a>
                     <a href="#">
-                        <h2 class="menu_item">Illustrations</h2>
+                        <h2 class="project_item">Illustrations</h2>
                     </a>
                     <a href="https://bk3000gamer.github.io/Portfolio-Vault/" target="_blank" rel="noopener noreferrer">
-                        <h2 class="menu_item">Vault</h2>
+                        <h2 class="project_item">Vault</h2>
                     </a>
                 </div>
             </div>

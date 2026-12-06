@@ -216,62 +216,53 @@
         <div class="menu" id="menu">
             <div class="window" id="menu_content">
                 <div class="window_header">
-                    <h2 class="window_title">PROJECTS</h2>
+                    <h2 class="window_title">MENU</h2>
                     <div class="window_buttons">
                         <a href="index.html" class="window_button" style="background-image: url('assets/buttons/home.png');"></a>
                         <a onclick="openMenuClick()" class="window_button" style="background-image: url('assets/buttons/close.png');"></a>
                     </div>
                 </div>
-                <div class="menu_items">
-                    <a href="#">
-                        <h2 class="menu_item">Personal Projects</h2>
-                    </a>
-                    <a href="#">
-                        <h2 class="menu_item">Academic Projects</h2>
-                    </a>
-                    <a href="#">
-                        <h2 class="menu_item">Professional Works</h2>
-                    </a>
-                    <a href="#">
-                        <h2 class="menu_item">Game Development</h2>
-                    </a>
-                    <a href="#">
-                        <h2 class="menu_item">Character Design</h2>
-                    </a>
-                    <a href="#">
-                        <h2 class="menu_item">Animation</h2>
-                    </a>
-                    <a href="#">
-                        <h2 class="menu_item">Graphic Design</h2>
-                    </a>
-                    <a href="#">
-                        <h2 class="menu_item">Illustrations</h2>
-                    </a>
-                    <a href="https://bk3000gamer.github.io/Portfolio-Vault/" target="_blank" rel="noopener noreferrer">
-                        <h2 class="menu_item">Vault</h2>
-                    </a>
+                <div id="menu_body">
+                    <input type="radio" name="options" id="menu_1" checked>
+                    <label for="menu_1">
+                        <div class="menu_tab_name">WELCOME</div>
+                        <div class="menu_tab_content"></div>
+                    </label>
+                    <input type="radio" name="options" id="menu_2" checked>
+                    <label for="menu_2">
+                        <div class="menu_tab_name">SETTINGS</div>
+                        <div class="menu_tab_content"></div>
+                    </label>
+                    <input type="radio" name="options" id="menu_3" checked>
+                    <label for="menu_3">
+                        <div class="menu_tab_name">CONTROLS</div>
+                        <div class="menu_tab_content"></div>
+                    </label>
                 </div>
             </div>
         </div>
-        <div class="window" id="success">
-            <div class="window_header">
-                <h2 class="window_title">Success</h2>
-                <div class="window_buttons">
-                    <a href="index.html" class="window_button" style="background-image: url('assets/buttons/home.png');"></a>
-                    <a onclick="closeWindow('success')" class="window_button" style="background-image: url('assets/buttons/close.png');"></a>
+
+        <div id="windows">
+            <div class="window" id="success">
+                <div class="window_header">
+                    <h2 class="window_title">SUCCESS</h2>
+                    <div class="window_buttons">
+                        <a href="index.html" class="window_button" style="background-image: url('assets/buttons/home.png');"></a>
+                        <a onclick="closeWindow('success')" class="window_button" style="background-image: url('assets/buttons/close.png');"></a>
+                    </div>
                 </div>
+                <div class="window_content"></div>
             </div>
-            <div class="window_content"></div>
-        </div>
-        <div class="window" id="error">
-            <div class="window_header">
-                <h2 class="window_title">Error</h2>
-                <div class="window_buttons">
-                    <a href="index.html" class="window_button" style="background-image: url('assets/buttons/home.png');"></a>
-                    <a onclick="closeWindow('error')" class="window_button" style="background-image: url('assets/buttons/close.png');"></a>
+            <div class="window" id="error">
+                <div class="window_header">
+                    <h2 class="window_title">ERROR</h2>
+                    <div class="window_buttons">
+                        <a href="index.html" class="window_button" style="background-image: url('assets/buttons/home.png');"></a>
+                        <a onclick="closeWindow('error')" class="window_button" style="background-image: url('assets/buttons/close.png');"></a>
+                    </div>
                 </div>
+                <div class="window_content"></div>
             </div>
-            <div class="window_content"></div>
         </div>
     </body>
 </html>
